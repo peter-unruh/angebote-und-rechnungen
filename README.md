@@ -10,6 +10,8 @@ Kostenlos, ohne Anmeldung und ohne Konto: Angebote, Rechnungen, Abschlags- und S
 
 - Angebote, Rechnungen, Abschlags- und Schlussrechnungen als PDF
 - E-Rechnung im Format ZUGFeRD automatisch inklusive, XRechnung für Behörden
+- Skonto auf Rechnungen, auch in der E-Rechnung
+- Leistungsverzeichnisse einlesen: GAEB-XML (X83, X84, X86, X81), Excel und CSV
 - Zahlungserinnerung und Mahnung, Lieferschein, Export als Word-Datei
 - Rechnungsliste für den Steuerberater als CSV und als DATEV-Buchungsstapel
 - Beispiel zum sofort Ausprobieren: Beim ersten Start ist alles mit einer erfundenen Maurerei ausgefüllt
@@ -52,7 +54,7 @@ Das Programm ersetzt keine Steuer- oder Rechtsberatung. Prüf jedes Dokument vor
 ## Neue Version veröffentlichen
 
 1. In `index.html` oben im Skript `APP_VERSION` und `APP_VERSION_DATE` erhöhen und in `CHANGES` eintragen, was neu ist. Den Text der Anleitung findest du im Skript unter `HELP`.
-2. In `sw.js` den Namen in `CACHE` anpassen (aktuell `angebote-rechnungen-3.2`).
+2. In `sw.js` den Namen in `CACHE` anpassen (aktuell `angebote-rechnungen-3.3`).
 3. In `sitemap.xml` das Datum bei `lastmod` anpassen.
 4. Alle geänderten Dateien hochladen. Beim nächsten Öffnen sehen Nutzer einmal den Hinweis „Neu: Version …“.
 

@@ -20,7 +20,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="App-Symbol, daneben „Angebote &amp; Rechnungen“ und die Schlagworte 2 Minuten, Kostenlos, Ohne Anmeldung, Ohne Werbung, Mit ZUGFeRD">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Angebote & Rechnungen", "alternateName": "Angebote und Rechnungen schreiben mit Vorlage", "url": "https://peter-unruh.github.io/angebote-und-rechnungen/", "description": "Angebote und Rechnungen schreiben mit Vorlage: kostenlos, ohne Anmeldung und ohne Konto. Angebote, Rechnungen, Abschlags- und Schlussrechnungen als PDF mit allen Pflichtangaben, E-Rechnung im Format ZUGFeRD und XRechnung. Für Selbstständige, Handwerker und kleine Betriebe. Alle Daten bleiben auf dem Gerät.", "applicationCategory": "BusinessApplication", "applicationSubCategory": "Rechnungsprogramm", "operatingSystem": "Windows, macOS, Linux, Android, iOS (läuft im Browser)", "browserRequirements": "Aktueller Browser mit JavaScript", "inLanguage": "de", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "author": {"@type": "Person", "name": "Peter Unruh"}, "featureList": ["Angebote und Rechnungen als PDF", "Rechnungsvorlage mit allen Pflichtangaben nach § 14 UStG", "E-Rechnung ZUGFeRD (EN 16931)", "XRechnung für Behörden", "Abschlags- und Schlussrechnungen", "Kleinunternehmer § 19 UStG", "Bauleistungen § 13b UStG", "Zahlungserinnerung und Mahnung", "Lieferschein", "Export als Word-Datei", "Offline nutzbar und als App installierbar", "Keine Anmeldung, kein Konto, Daten bleiben auf dem Gerät"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Angebote & Rechnungen", "alternateName": "Angebote und Rechnungen schreiben mit Vorlage", "url": "https://peter-unruh.github.io/angebote-und-rechnungen/", "description": "Angebote und Rechnungen schreiben mit Vorlage: kostenlos, ohne Anmeldung und ohne Konto. Angebote, Rechnungen, Abschlags- und Schlussrechnungen als PDF mit allen Pflichtangaben, E-Rechnung im Format ZUGFeRD und XRechnung. Für Selbstständige, Handwerker und kleine Betriebe. Alle Daten bleiben auf dem Gerät.", "applicationCategory": "BusinessApplication", "applicationSubCategory": "Rechnungsprogramm", "operatingSystem": "Windows, macOS, Linux, Android, iOS (läuft im Browser)", "browserRequirements": "Aktueller Browser mit JavaScript", "inLanguage": "de", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "author": {"@type": "Person", "name": "Peter Unruh"}, "featureList": ["Angebote und Rechnungen als PDF", "Rechnungsvorlage mit allen Pflichtangaben nach § 14 UStG", "E-Rechnung ZUGFeRD (EN 16931)", "XRechnung für Behörden", "Abschlags- und Schlussrechnungen", "Skonto auf Rechnungen", "Leistungsverzeichnis einlesen (GAEB-XML, Excel, CSV)", "Kleinunternehmer § 19 UStG", "Bauleistungen § 13b UStG", "Zahlungserinnerung und Mahnung", "Lieferschein", "Export als Word-Datei", "Offline nutzbar und als App installierbar", "Keine Anmeldung, kein Konto, Daten bleiben auf dem Gerät"]}</script>
 <meta name="theme-color" content="#FFD21F" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#181D20" media="(prefers-color-scheme: dark)">
 <meta name="application-name" content="Angebote &amp; Rechnungen">
@@ -308,6 +308,14 @@ body[data-view="archive"] .toast { bottom: calc(20px + env(safe-area-inset-botto
 .pick-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; max-height: 360px; overflow-y: auto; }
 .pick-item { width: 100%; text-align: left; background: var(--sunk); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; display: flex; flex-direction: column; gap: 2px; }
 .pick-item .pi-desc { font-weight: 600; color: var(--ink); overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.lv-sum { margin: 12px 0 8px; font-size: 14px; overflow-wrap: anywhere; }
+.lv-box .check { margin: 6px 0; font-size: 14px; }
+.lv-sel { margin: 8px 0; font-size: 14px; }
+.lv-list { margin: 0 0 12px; gap: 0; }
+.lv-group { font-weight: 700; font-size: 13px; color: var(--muted); padding: 10px 2px 2px; overflow-wrap: anywhere; }
+.lv-item .check { margin: 0; padding: 7px 4px; border-bottom: 1px solid var(--line); }
+.lv-txt { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.lv-desc { overflow-wrap: anywhere; }
 .pick-item .pi-meta { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
 .lib { display: flex; justify-content: space-between; align-items: center; gap: 10px; border-top: 1px solid var(--line); padding-top: 10px; }
 .lib:first-child { border-top: 0; padding-top: 0; }
@@ -511,6 +519,7 @@ h1, fieldset.sec > legend, .pos-n, .doc-sum, details.card > summary, .archive h2
 .set-check { margin-top: 14px; }
 .set-check small { display: block; font-size: 13px; color: var(--muted); font-weight: 400; margin-top: 2px; }
 .bad-hint { color: var(--danger); font-weight: 600; }
+.skonto-hint { margin: -4px 0 12px; }
 .logo-mark { display: inline-grid; place-items: end center; flex: none; width: 28px; height: 30px; padding-bottom: 4px; margin-right: 2px; background: var(--accent); color: var(--accent-ink); clip-path: polygon(50% 0, 100% 44%, 100% 100%, 0 100%, 0 44%); font-family: var(--font-body); font-weight: 800; font-size: 11px; line-height: 1; letter-spacing: 0.02em; }
 .logo-chip { align-items: center; }
 .logo-mark[data-shape="kreis"] { clip-path: none; place-items: center; padding-bottom: 0; height: 28px; border-radius: 50%; }
@@ -945,6 +954,12 @@ a.btn-ghost { display: inline-flex; align-items: center; text-decoration: none; 
           <select id="zahlTage" data-k="zahlTage"><option value="7">7 Tage</option><option value="10">10 Tage</option><option value="14">14 Tage</option><option value="21">21 Tage</option><option value="30">30 Tage</option></select>
           <span class="hint" id="due-date"></span>
         </div>
+        <div class="grid2 skonto-row" data-for="rechnung">
+          <div class="field"><label for="skonto">Skonto in % <i>(optional)</i></label><input id="skonto" data-k="skonto" inputmode="decimal" placeholder="z. B. 2"></div>
+          <div class="field"><label for="skontoTage">Skonto bei Zahlung in</label>
+            <select id="skontoTage" data-k="skontoTage"><option value="3">3 Tagen</option><option value="5">5 Tagen</option><option value="7">7 Tagen</option><option value="8">8 Tagen</option><option value="10">10 Tagen</option><option value="14">14 Tagen</option><option value="21">21 Tagen</option></select></div>
+        </div>
+        <p class="hint skonto-hint" id="skonto-hint" hidden></p>
         <div class="field" data-for="rechnung"><label for="bezug">Grundlage <i>(optional)</i></label><input id="bezug" data-k="bezug" placeholder="z. B. Angebot AN-261028-0930 vom 28.10.2026"></div>
         <div class="field"><label for="bv"><span id="bv-lbl">Bauvorhaben</span> <i>(optional)</i></label><input id="bv" data-k="bv" placeholder="z. B. Neubau EFH Mustermann"></div>
         <div class="field"><label for="bs"><span id="bs-lbl">Baustelle</span> <i>(optional)</i></label><textarea id="bs" data-k="bs" rows="2" placeholder="z. B. Baustraße 7&#10;12345 Musterstadt"></textarea></div>
@@ -974,6 +989,7 @@ a.btn-ghost { display: inline-flex; align-items: center; text-decoration: none; 
         <div class="row-btns">
           <button type="button" class="btn-add" id="btn-add">+ Neue Position</button>
           <button type="button" class="btn-add" id="btn-pick">Gespeicherte einfügen</button>
+          <button type="button" class="btn-add" id="btn-lv">Leistungsverzeichnis einlesen</button>
         </div>
         <div class="picker" id="picker" hidden>
           <div class="picker-head">
@@ -983,6 +999,24 @@ a.btn-ghost { display: inline-flex; align-items: center; text-decoration: none; 
           </div>
           <ul class="pick-list" id="pick-list"></ul>
           <p class="hint" id="pick-empty" hidden></p>
+        </div>
+        <div class="picker lv-box" id="lv-box" hidden>
+          <div class="picker-head"><b class="lv-head">Leistungsverzeichnis einlesen</b><button type="button" class="btn-ghost" id="lv-close">Schließen</button></div>
+          <p class="hint" style="margin:0 0 10px">GAEB-Datei (z. B. X83 vom Architekten, auch X81, X84, X86), Excel-Tabelle (.xlsx) oder CSV. Die Datei wird nur hier gelesen und nirgends hochgeladen.</p>
+          <label class="btn-ghost file-btn">Datei wählen<input type="file" id="lv-file"></label>
+          <div class="field" style="margin:12px 0 0"><label for="lv-paste">Oder Tabelle aus Excel kopieren und hier einfügen</label><textarea id="lv-paste" rows="2" placeholder="Spalten z. B. OZ, Text, Menge, Einheit, Preis"></textarea></div>
+          <div id="lv-result" hidden>
+            <p class="lv-sum" id="lv-sum"></p>
+            <p class="warn-line" id="lv-err" hidden></p>
+            <div id="lv-list-wrap" hidden>
+              <label class="check"><input type="checkbox" id="lv-oz" checked> Ordnungszahl (OZ) vor den Text</label>
+              <label class="check" id="lv-long-wrap"><input type="checkbox" id="lv-long"> Langtext mitnehmen</label>
+              <label class="check" id="lv-price-wrap"><input type="checkbox" id="lv-price" checked> Preise aus der Datei übernehmen</label>
+              <p class="lv-sel"><button type="button" class="link-btn" id="lv-all">Alle</button> · <button type="button" class="link-btn" id="lv-none">Keine</button> <span class="hint" id="lv-flag-hint" hidden>Bedarfs- und Alternativpositionen sind abgewählt.</span></p>
+              <ul class="pick-list lv-list" id="lv-list"></ul>
+              <button type="button" class="btn-dark lv-go" id="lv-go">Übernehmen</button>
+            </div>
+          </div>
         </div>
         <div data-for="rechnung">
           <p class="sub-h">Bereits berechnete Abschläge abziehen <i class="hint">(z. B. bei der Schlussrechnung)</i></p>
@@ -1245,7 +1279,11 @@ a.btn-ghost { display: inline-flex; align-items: center; text-decoration: none; 
         <select id="set-days" data-s="days"><option value="14">14 Tage</option><option value="30">30 Tage</option><option value="60">60 Tage</option><option value="90">90 Tage</option></select></div>
       <div class="field"><label for="set-zahltage">Zahlungsziel Rechnungen</label>
         <select id="set-zahltage" data-s="zahlTage"><option value="7">7 Tage</option><option value="10">10 Tage</option><option value="14">14 Tage</option><option value="21">21 Tage</option><option value="30">30 Tage</option></select></div>
+      <div class="field"><label for="set-skonto">Skonto in % <i>(leer = keins)</i></label><input id="set-skonto" data-s="skonto" inputmode="decimal" placeholder="z. B. 2"></div>
+      <div class="field"><label for="set-skontotage">Skonto bei Zahlung in</label>
+        <select id="set-skontotage" data-s="skontoTage"><option value="3">3 Tagen</option><option value="5">5 Tagen</option><option value="7">7 Tagen</option><option value="8">8 Tagen</option><option value="10">10 Tagen</option><option value="14">14 Tagen</option><option value="21">21 Tagen</option></select></div>
     </div>
+    <p class="hint" style="margin:-4px 0 12px">Skonto ist ein Vorschlag für neue Rechnungen und lässt sich in jeder Rechnung ändern oder leeren. Es steht mit Datum und Betrag auf der Rechnung und in der E-Rechnung.</p>
 
     <h3 class="sub-h">Standardtexte</h3>
     <p class="hint" style="margin:0 0 12px">Die Vorschläge stehen schon drin und lassen sich direkt ändern. Ein leeres Feld bekommt wieder den Vorschlag. Änderungen gelten für neue Dokumente, im einzelnen Dokument lässt sich jeder Text weiterhin anpassen.</p>
@@ -1372,7 +1410,7 @@ a.btn-ghost { display: inline-flex; align-items: center; text-decoration: none; 
   /* Name des Programms und Stand der eingebauten Regeln (für die jährliche Erinnerung) */
   const APP_NAME = 'Angebote & Rechnungen', APP_STAND = '2026-10', APP_STAND_TEXT = 'Oktober 2026';
   /* Version: bei jeder neuen Fassung erhöhen und oben in CHANGES eintragen. Nutzer sehen danach einmal „Neu: Version …“. */
-  const APP_VERSION = '3.2', APP_VERSION_DATE = '2026-11-05';
+  const APP_VERSION = '3.3', APP_VERSION_DATE = '2026-12-03';
   const PRODUCER = 'Angebote und Rechnungen ' + APP_VERSION;
   /* Adresse für den Feedback-Knopf (leer = kein Knopf). Sie wird nur in den E-Mail-Entwurf eingesetzt. */
   /* E-Mail des Erstellers für Freischaltcode und Feedback. Der Zusatz „+angebote-rechnungen“ landet bei Gmail ganz normal
@@ -1388,6 +1426,12 @@ a.btn-ghost { display: inline-flex; align-items: center; text-decoration: none; 
   const AUTHOR = 'Peter Unruh';
   const SITE_URL = 'https://peter-unruh.github.io/angebote-und-rechnungen/';
   const CHANGES = [
+    { v: '3.3', date: '2026-12-03', short: 'Skonto auf Rechnungen, Leistungsverzeichnisse (GAEB, Excel, CSV) einlesen und ein Fehler beim Nummernformat behoben.', items: [
+      'Skonto: z. B. 2 % bei Zahlung in 7 Tagen. Auf der Rechnung stehen Datum, Abzug und Betrag mit Skonto, in der E-Rechnung in der festen Form für Behörden und Buchhaltung. Vorschlag für neue Rechnungen unter Einstellungen › Dokumente und Standardtexte.',
+      'Leistungsverzeichnis einlesen: GAEB-Dateien (X83 vom Architekten, auch X81, X84, X86), Excel-Tabellen und CSV, oder eine Tabelle aus Excel einfügen. Positionen auswählen, mit Ordnungszahl und auf Wunsch mit Langtext übernehmen. Fehlende Preise kommen, wenn möglich, aus den gespeicherten Positionen.',
+      'Fehler behoben: Nach dem Ausprobieren des Beispiels oder ohne eigene Wahl stand das Nummernformat beim nächsten Öffnen auf „Datum und Uhrzeit“. Betroffene bekommen ihr Format einmalig zurück.',
+      'Der Hinweis unter der Nummer nennt beim Format „Nur laufende Nummer“ jetzt das richtige Format.'
+    ] },
     { v: '3.2', date: '2026-11-05', short: 'Neues Beispiel einer Maurerei mit Logo, Nummern ganz ohne Kürzel, kürzere Hinweise und eine Anleitung mit anklickbarem Inhalt.', items: [
       'Neues Beispiel: die erfundene Maurerei „Baumeister Weber“ mit Logo und einem Angebot für eine Gartenmauer.',
       'Neues Nummernformat „Nur laufende Nummer, ohne Kürzel“ (z. B. 001). Angebote und Rechnungen zählen dabei getrennt.',
@@ -1507,7 +1551,7 @@ a.btn-ghost { display: inline-flex; align-items: center; text-decoration: none; 
     rechnung: { label: 'Rechnung', title: 'RECHNUNG', prefix: 'RE', nrLabel: 'Rechnungs-Nr.', nrField: 'Rechnungsnummer', dateLabel: 'Rechnungsdatum', dateField: 'Rechnungsdatum' }
   };
   const DEF_SETTINGS = {
-    zahlTage: '14', days: '30', autoNr: true, backupEvery: '5', prefixAN: 'AN', prefixRE: 'RE',
+    zahlTage: '14', skonto: '', skontoTage: '7', days: '30', autoNr: true, backupEvery: '5', prefixAN: 'AN', prefixRE: 'RE',
     branche: 'bau', nrFormat: 'jahr', startAN: '', startRE: '', startYear: '', klein: false, offer13b: true, fun: true, accent: '', accent2: '', logoSize: 'm', logoMode: 'kreis', theme: ''
   };
   const TAXES = ['13b', 'mwst', 'klein'];
@@ -2242,6 +2286,28 @@ a.btn-ghost { display: inline-flex; align-items: center; text-decoration: none; 
     const gross = round2(net + tax);
     return { rows, net, abzRows, tax, gross, payable: round2(gross - abzGross) };
   }
+  /* Skonto: Abzug in Prozent vom Zahlbetrag, wenn innerhalb der Skontofrist gezahlt wird. Leer oder 0 = kein Skonto.
+     Gilt nur für Rechnungen mit offenem Betrag, nicht für Stornos und nicht, wenn Abschläge schon alles abdecken. */
+  function skontoInfo(s, c) {
+    if (!s || s.type !== 'rechnung' || s.kind === 'storno' || !c || !(c.payable > 0)) return null;
+    const pct = round2(parseNum(s.skonto));
+    if (isNaN(pct) || pct <= 0 || pct >= 100) return null;
+    const days = Math.max(1, Math.round(Number(s.skontoTage) || 7)), amount = round2(c.payable * pct / 100);
+    return { pct, days, until: addDays(s.date, days), amount, pay: round2(c.payable - amount), late: days >= (Number(s.zahlTage) || 14) };
+  }
+  const pctTxt = (v) => v.toLocaleString('de-DE', { maximumFractionDigits: 2 }) + ' %';
+  /* Satz zum Zahlungsziel, gleich für PDF, Word-Datei und E-Rechnung */
+  function payTerms(s, c, konto) {
+    const due = Number(s.zahlTage) || 14, sk = skontoInfo(s, c);
+    let t = 'Zahlbar innerhalb von ' + due + ' Tagen nach Rechnungsdatum (bis ' + dateDE(addDays(s.date, due)) + ') ohne Abzug' + (konto ? ' auf das unten angegebene Konto' : '') + '.';
+    if (sk) t += ' Bei Zahlung bis zum ' + dateDE(sk.until) + ' (' + sk.days + ' Tage) gewähren wir ' + pctTxt(sk.pct) + ' Skonto (' + money(sk.amount) + '). Zu zahlen sind dann ' + money(sk.pay) + '.';
+    return t;
+  }
+  /* E-Rechnung: Skonto in der festen Schreibweise für BT-20 (XRechnung), jede Angabe als eigene Zeile, danach der Satz */
+  function payTermsXml(s, c) {
+    const sk = skontoInfo(s, c);
+    return (sk ? '#SKONTO#TAGE=' + sk.days + '#PROZENT=' + sk.pct.toFixed(2) + '#\n' : '') + payTerms(s, c, false);
+  }
   function totalInfo(st, c) {
     const mw = st.tax === 'mwst';
     if (st.type === 'rechnung') {
@@ -2453,7 +2519,6 @@ a.btn-ghost { display: inline-flex; align-items: center; text-decoration: none; 
     const isRe = st.type === 'rechnung' && !mode;
     const nr = String(nrShown || '').trim() || 'ohne Nummer';
     const validUntil = dateDE(addDays(st.date, Number(st.days) || 30));
-    const dueDate = dateDE(addDays(st.date, Number(st.zahlTage) || 14));
     const has = (v) => !!String(v || '').trim();
     const fit = (x, yy, s, size, maxW, o = {}) => d.text(x, yy, s, Object.assign({}, o, { size: fitSize(safeText(s), maxW, size, !!o.bold) }));
     let y = 0;
@@ -2693,7 +2758,7 @@ a.btn-ghost { display: inline-flex; align-items: center; text-decoration: none; 
         para(calc.payable < 0 ? 'Ihre bisherigen Zahlungen übersteigen den Rechnungsbetrag. Das Guthaben von ' + money(-calc.payable) + ' erstatten wir Ihnen.' : 'Der Rechnungsbetrag ist durch Ihre bisherigen Zahlungen bereits vollständig beglichen.');
       } else {
         para('Zahlungsziel:', { bold: true });
-        para('Zahlbar innerhalb von ' + (Number(st.zahlTage) || 14) + ' Tagen nach Rechnungsdatum (bis ' + dueDate + ') ohne Abzug auf das unten angegebene Konto.');
+        para(payTerms(st, calc, true));
       }
       const lohn = lohnInfo(st);
       if (lohn) { y += 3; para(lohnText(lohn)); }
@@ -2955,8 +3020,25 @@ a.btn-ghost { display: inline-flex; align-items: center; text-decoration: none; 
   ['docs', 'customers', 'posLib', 'settings', 'numbers', 'meta'].forEach((k) => { if (!Data[k] || typeof Data[k] !== 'object') Data[k] = {}; });
   /* Erster Start (auch nach „Alles löschen“): Beispiel-Firma eintragen, damit sofort ein PDF geht */
   if (FRESH_START) { Data.settings.firm = Object.assign({}, DEMO_FIRM); Data.settings.logo = Object.assign({}, DEMO_LOGO); Data.settings.demo = true; Data.settings.demoLogo = true; }
-  /* Bis Version 3.0 galt ohne Einstellung „Datum und Uhrzeit“ als Nummernformat: Wer schon Dokumente hat, behält es */
-  if (!FRESH_START && !Data.settings.nrFormat && Object.keys(Data.docs).length) Data.settings.nrFormat = 'zeit';
+  /* Nummernformat, wenn keins gespeichert ist: Bis Version 3.0 gab es nur „Datum und Uhrzeit“ (z. B. RE-261030-1143).
+     Nur wer echte Dokumente mit solchen Nummern hat, behält dieses Format. Alle anderen bekommen die Voreinstellung.
+     (Bis Version 3.2 reichte schon ein Beispiel-Dokument, und beim nächsten Öffnen stand das Format auf „Datum und Uhrzeit“.) */
+  const ZEIT_NR = /^[A-Za-z0-9ÄÖÜäöü]{1,6}-\d{6}-\d{4}(?:-|$)/;
+  const realDocsOf = (docs) => (Array.isArray(docs) ? docs : Object.values(docs || {})).filter((d) => d && typeof d === 'object' && !d.demo && typeof d.nr === 'string');
+  const guessNrFormat = (docs) => (realDocsOf(docs).some((d) => ZEIT_NR.test(d.nr)) ? 'zeit' : 'jahr');
+  if (FRESH_START) Data.settings.nrFormat = 'jahr';
+  else if (!Data.settings.nrFormat) Data.settings.nrFormat = guessNrFormat(Data.docs);
+  else if (Data.settings.nrFormat === 'zeit' && !Data.meta.nrFix33) {
+    /* Einmalig reparieren: „Datum und Uhrzeit“ steht nur durch den Fehler drin, wenn kein echtes Dokument so eine Nummer hat.
+       Dann gilt wieder das Format der letzten eigenen Nummer (oder die Voreinstellung). */
+    const real = realDocsOf(Data.docs).sort((a, b) => (b.createdAt || b.updatedAt || 0) - (a.createdAt || a.updatedAt || 0));
+    if (!real.some((d) => ZEIT_NR.test(d.nr))) {
+      const last = real.length ? real[0].nr : '';
+      Data.settings.nrFormat = /^\d/.test(last) ? 'nur' : /^[A-Za-z0-9ÄÖÜäöü]{1,6}-\d{4}-\d/.test(last) || !last ? 'jahr' : 'lfd';
+      Data.meta.nrFixNote = Data.settings.nrFormat;
+    }
+    Data.meta.nrFix33 = 1;
+  }
   const isDemo = () => !!(Data.settings && Data.settings.demo);
   const realDocCount = () => Object.keys(Data.docs).filter((id) => !Data.docs[id].demo).length;
   const settings = () => Object.assign({}, DEF_SETTINGS, Data.settings);
@@ -3080,7 +3162,7 @@ a.btn-ghost { display: inline-flex; align-items: center; text-decoration: none; 
       const numbers = {};
       if (Array.isArray(obj.nummern)) obj.nummern.forEach((n) => { if (isObj(n) && typeof n.nummer === 'string') numbers[n.nummer] = Number(n.am) || Date.now(); });
       else if (isObj(obj.nummern)) Object.keys(obj.nummern).forEach((nr) => { numbers[nr] = Number(obj.nummern[nr]) || Date.now(); });
-      if (!settings.nrFormat && Array.isArray(obj.dokumente) && obj.dokumente.length) settings.nrFormat = 'zeit';
+      if (!settings.nrFormat) settings.nrFormat = guessNrFormat(obj.dokumente);
       return { app: APP_ID, exportedAt: obj.erstelltAm || '', newer: ver > BK_VERSION, stand: isObj(obj.programm) ? String(obj.programm.stand || '') : '',
         docs: toMap(obj.dokumente), customers: toMap(obj.kunden), posLib: toMap(obj.positionen), settings, numbers };
     }
@@ -3088,7 +3170,7 @@ a.btn-ghost { display: inline-flex; align-items: center; text-decoration: none; 
     if (typeof obj.app === 'string' && (obj.app === APP_ID || (isObj(obj.docs) && isObj(obj.settings)))) {
       if (obj.docs != null && !isObj(obj.docs)) throw new Error('Diese Sicherung ist beschädigt.');
       const settings = isObj(obj.settings) ? obj.settings : {};
-      if (!settings.nrFormat && isObj(obj.docs) && Object.keys(obj.docs).length) settings.nrFormat = 'zeit';
+      if (!settings.nrFormat) settings.nrFormat = guessNrFormat(obj.docs);
       return { app: APP_ID, exportedAt: obj.exportedAt || '', newer: false, stand: '', docs: toMap(obj.docs), customers: toMap(obj.customers), posLib: toMap(obj.posLib),
         settings, numbers: isObj(obj.numbers) ? obj.numbers : {} };
     }
@@ -3169,7 +3251,7 @@ a.btn-ghost { display: inline-flex; align-items: center; text-decoration: none; 
     const S = settings();
     const s = {
       v: 5, type, docId: null, nr: '', nrAuto: S.autoNr !== false, nrFixed: false,
-      date: todayISO(), days: ['14', '30', '60', '90'].indexOf(String(S.days)) >= 0 ? String(S.days) : '30', zahlTage: String(S.zahlTage || '14'), leistung: '', bezug: '',
+      date: todayISO(), days: ['14', '30', '60', '90'].indexOf(String(S.days)) >= 0 ? String(S.days) : '30', zahlTage: String(S.zahlTage || '14'), skonto: String(S.skonto || ''), skontoTage: String(S.skontoTage || '7'), leistung: '', bezug: '',
       kdnr: '', kmail: '', kustid: '', kref: '', kleit: '', name: '', zhd: '', kanrede: '', street: '', city: '', bv: '', bs: '', betreff: '',
       kind: '', anrede: TXT.anrede, anredeAuto: true, intro: txt('intro.' + type), introAuto: true, tax: '', lohn: '', pos: [newPos()], abz: [], abzMode: 'brutto', replaces: null, cancels: null,
       ausf: txt('ausf'), zahlung: txt('zahlung'), schluss: txt('schluss.' + type), schlussAuto: true, sign: true
@@ -3213,6 +3295,8 @@ a.btn-ghost { display: inline-flex; align-items: center; text-decoration: none; 
     /* Dokumente von vor der Brutto-Eingabe: Abzüge waren netto */
     const legacyNet = s.abzMode === undefined && Array.isArray(s.abz) && s.abz.some((a) => String(a.amount || '').trim());
     const out = Object.assign(blankState(s.type), s);
+    /* Dokumente von vor Version 3.3 hatten kein Skonto: nicht nachträglich den Vorschlag aus den Einstellungen eintragen */
+    if (s.skonto === undefined) out.skonto = '';
     /* Die Steuerart kommt nur aus dem Dokument selbst, nie aus den Voreinstellungen */
     out.tax = TAXES.indexOf(s.tax) >= 0 ? s.tax : '';
     if (legacyNet) out.abzMode = 'netto';
@@ -3428,7 +3512,7 @@ a.btn-ghost { display: inline-flex; align-items: center; text-decoration: none; 
     else if (st.nrAuto) {
       nrIn.value = ''; nrIn.readOnly = true; nrIn.placeholder = predictNr();
       const fmt = settings().nrFormat;
-      hint = 'Wird beim Erstellen fest vergeben: ' + (fmt === 'jahr' ? 'Kürzel, Jahr und laufende Nummer' : fmt === 'lfd' ? 'Kürzel und laufende Nummer' : 'Kürzel, Datum (JJMMTT) und Uhrzeit (HHMM)') + (devSuffix() ? ', dazu das Kürzel dieses Geräts.' : '.');
+      hint = 'Wird beim Erstellen fest vergeben: ' + (fmt === 'jahr' ? 'Kürzel, Jahr und laufende Nummer' : fmt === 'lfd' ? 'Kürzel und laufende Nummer' : fmt === 'nur' ? 'nur laufende Nummer' : 'Kürzel, Datum (JJMMTT) und Uhrzeit (HHMM)') + (devSuffix() ? ', dazu das Kürzel dieses Geräts.' : '.');
     } else { if (document.activeElement !== nrIn) nrIn.value = st.nr; nrIn.readOnly = false; nrIn.placeholder = 'z. B. 003'; hint = 'Eigene Nummer. Sie darf im Archiv nur einmal vorkommen.'; }
     $('#nr-hint').textContent = hint;
   }
@@ -3468,11 +3552,29 @@ a.btn-ghost { display: inline-flex; align-items: center; text-decoration: none; 
     $('#total-val').textContent = signedMoney(ti.amount);
     $('#valid-until').textContent = 'Gültig bis ' + dateDE(addDays(st.date, Number(st.days) || 30));
     $('#due-date').textContent = 'Fällig am ' + dateDE(addDays(st.date, Number(st.zahlTage) || 14));
+    renderSkontoHint(c);
     renderPeriodHint();
     updateNrUI();
     renderEditState();
   }
 
+  /* Skonto: unter den Feldern zeigen, was auf der Rechnung steht */
+  function renderSkontoHint(c) {
+    const h = $('#skonto-hint'), raw = sv(st.skonto), pct = parseNum(raw), sk = skontoInfo(st, c);
+    let t = '', bad = false;
+    if (st.type !== 'rechnung' || !raw) t = '';
+    else if (st.kind === 'storno') t = 'Bei einer Stornorechnung gibt es kein Skonto.';
+    else if (isNaN(pct) || pct < 0 || pct >= 100) { t = 'Bitte nur die Zahl eintragen, z. B. 2 oder 1,5.'; bad = true; }
+    else if (!sk) t = !pct ? '' : c.abzRows.length ? 'Kein Skonto, weil nichts mehr zu zahlen ist.' : pctTxt(round2(pct)) + ' Skonto bis ' + dateDE(addDays(st.date, Math.max(1, Math.round(Number(st.skontoTage) || 7)))) + '. Der Betrag steht hier, sobald Positionen eingetragen sind.';
+    else {
+      t = 'Bis ' + dateDE(sk.until) + ': ' + pctTxt(sk.pct) + ' = ' + money(sk.amount) + ' weniger, zu zahlen ' + money(sk.pay) + '.';
+      if (sk.late) { t += ' Die Skontofrist sollte kürzer sein als das Zahlungsziel.'; bad = true; }
+      else if (sk.pct > 5) { t += ' Ungewöhnlich hoch, üblich sind 2 bis 3 %.'; bad = true; }
+    }
+    h.textContent = t;
+    h.hidden = !t || st.type !== 'rechnung';
+    h.classList.toggle('bad-hint', bad);
+  }
   /* Steuer-Abschnitt: Erklärung je nach Wahl, § 35a-Feld, Freistellungsbescheinigung */
   /* Nur die Steuerarten zeigen, die laut Einstellungen gelten (plus die des geöffneten Dokuments) */
   function renderTaxOptions() {
@@ -3721,6 +3823,305 @@ a.btn-ghost { display: inline-flex; align-items: center; text-decoration: none; 
     toast('Eingefügt. Menge noch eintragen.');
   });
 
+  /* ================= Leistungsverzeichnis einlesen =================
+     GAEB DA XML (X81–X86, auch .xml), Excel (.xlsx), CSV oder eine aus Excel kopierte Tabelle.
+     Alles wird nur hier im Browser gelesen. Die Positionen kommen in das offene Dokument (Angebot oder Rechnung). */
+  const LV = (() => {
+    const UNIT_MAP = { st: 'Stk', stk: 'Stk', stck: 'Stk', 'stück': 'Stk', stueck: 'Stk', psch: 'Pauschal', pau: 'Pauschal', pauschal: 'Pauschal', pa: 'Pauschal', lsum: 'Pauschal',
+      h: 'Std', std: 'Std', stunde: 'Std', lfdm: 'lfm', lfm: 'lfm', qm: 'm²', cbm: 'm³', to: 't' };
+    const unit = (u) => { const t = String(u || '').trim(), k = t.toLowerCase().replace(/\.$/, ''); return UNIT_MAP[k] || normUnit(t); };
+    const clean = (v) => String(v == null ? '' : v).replace(/ /g, ' ').replace(/[ \t]+/g, ' ').trim();
+    /* Text aus GAEB: Absätze (<p>) als Zeilen, sonst der ganze Text */
+    function gText(node) {
+      if (!node) return '';
+      const ps = Array.from(node.getElementsByTagNameNS('*', 'p'));
+      const parts = ps.length ? ps.map((p) => clean(p.textContent)) : [clean(node.textContent)];
+      return parts.filter(Boolean).join('\n');
+    }
+    /* Zahlen in XML immer mit Punkt; in Tabellen deutsch oder englisch */
+    const xNum = (v) => { const n = parseFloat(String(v || '').trim()); return isNaN(n) ? NaN : n; };
+    function decode(buf) {
+      const head = new TextDecoder('latin1').decode(buf.slice(0, 300));
+      const m = /encoding\s*=\s*["']([A-Za-z0-9_-]+)["']/.exec(head);
+      if (m) { try { return new TextDecoder(m[1]).decode(buf); } catch (e) { /* unbekannt: unten weiter */ } }
+      try { return new TextDecoder('utf-8', { fatal: true }).decode(buf); } catch (e) { return new TextDecoder('windows-1252').decode(buf); }
+    }
+
+    /* ---------- GAEB DA XML ---------- */
+    function fromGaeb(doc) {
+      const boq = xmlDeep(doc, 'BoQ');
+      if (!boq) throw new Error('In dieser GAEB-Datei steht kein Leistungsverzeichnis.');
+      const dp = clean((xmlDeep(doc, 'DP') || {}).textContent);
+      const info = xmlOne(boq, 'BoQInfo');
+      const title = clean(xmlTxt(info, 'Name')) || gText(xmlOne(info, 'LblTx')).split('\n')[0] || clean(xmlTxt(xmlDeep(doc, 'PrjInfo'), 'LblPrj'));
+      const items = [];
+      const walk = (body, oz, group) => {
+        if (!body) return;
+        Array.from(body.children || []).forEach((c) => {
+          if (c.localName === 'BoQCtgy') {
+            const no = (c.getAttribute('RNoPart') || '').trim(), lb = gText(xmlOne(c, 'LblTx')).split('\n')[0];
+            walk(xmlOne(c, 'BoQBody'), no ? oz.concat(no) : oz, [no, lb].filter(Boolean).join(' '));
+          } else if (c.localName === 'Itemlist') {
+            xmlKids(c, 'Item').forEach((it) => {
+              const no = [(it.getAttribute('RNoPart') || '').trim(), (it.getAttribute('RNoIndex') || '').trim()].filter(Boolean).join('');
+              const ct = xmlOne(it, 'Description', 'CompleteText');
+              const short = gText(xmlOne(ct, 'OutlineText', 'OutlTxt')) || gText(xmlOne(ct, 'OutlineText'));
+              const long = gText(xmlOne(ct, 'DetailTxt'));
+              const qty = xNum(xmlTxt(it, 'Qty')), up = xNum(xmlTxt(it, 'UP'));
+              const lump = /^yes$/i.test(xmlTxt(it, 'LumpSumItem'));
+              const sn = xmlTxt(it, 'ALNSerNo');
+              const flag = xmlOne(it, 'Provis') ? 'Bedarfsposition' : xmlTxt(it, 'ALNGroupNo') && sn && sn !== '0' ? 'Alternative' : '';
+              items.push({ oz: oz.concat(no ? [no] : []).join('.'), group, short: short || long.split('\n')[0] || '', long: short ? long : long.split('\n').slice(1).join('\n'),
+                qty: isNaN(qty) ? (lump ? 1 : NaN) : qty, unit: unit(xmlTxt(it, 'QU') || (lump ? 'psch' : '')), price: up, flag });
+            });
+          }
+        });
+      };
+      walk(xmlOne(boq, 'BoQBody'), [], '');
+      const kind = { 81: 'Leistungsbeschreibung', 82: 'Kostenansatz', 83: 'Angebotsaufforderung', 84: 'Angebotsabgabe', 85: 'Nebenangebot', 86: 'Auftragserteilung' }[dp];
+      return { title, src: 'GAEB-Datei' + (dp ? ' X' + dp : '') + (kind ? ' (' + kind + ')' : ''), items, hasLong: items.some((x) => x.long) };
+    }
+
+    /* ---------- Tabellen: Excel, CSV, Einfügen ---------- */
+    function splitCsv(text) {
+      const lines = String(text).replace(/\r\n?/g, '\n');
+      const first = lines.split('\n').slice(0, 20).join('\n');
+      const count = (ch) => first.split(ch).length - 1;
+      const sep = count('\t') ? '\t' : count(';') >= count(',') ? ';' : ',';
+      const rows = [];
+      let row = [], cell = '', q = false;
+      for (let i = 0; i < lines.length; i++) {
+        const ch = lines[i];
+        if (q) { if (ch === '"') { if (lines[i + 1] === '"') { cell += '"'; i++; } else q = false; } else cell += ch; }
+        else if (ch === '"' && !cell) q = true;
+        else if (ch === sep) { row.push(cell); cell = ''; }
+        else if (ch === '\n') { row.push(cell); rows.push(row); row = []; cell = ''; }
+        else cell += ch;
+      }
+      if (cell || row.length) { row.push(cell); rows.push(row); }
+      return rows.map((r) => r.map(clean)).filter((r) => r.some(Boolean));
+    }
+    const HEAD = [
+      ['oz', /^(oz|ordnungszahl|pos\.?|position|pos\.?-?nr\.?|nr\.?|lfd\.? ?nr\.?)$/i],
+      ['long', /^langtext/i],
+      ['short', /^(kurztext|text|beschreibung|leistungsbeschreibung|bezeichnung|leistung|artikel|positionstext)/i],
+      ['qty', /^(menge|anzahl|qty|lv-?menge|vordersatz)/i],
+      ['unit', /^(einheit|me|eh|mengeneinheit)\.?$/i],
+      ['price', /^(ep|e\.p\.|einheitspreis|einzelpreis|preis|ep netto|einheitspreis netto|einzelpreis netto)/i],
+      ['gp', /^(gp|g\.p\.|gesamtpreis|gesamt|betrag|summe)/i]
+    ];
+    const OZ_RE = /^\d{1,4}(\.\d{1,5})*\.?[A-Za-z]?$/;
+    const isNum = (v) => !!v && !isNaN(parseNum(v));
+    function fromTable(rows, src) {
+      if (!rows.length) throw new Error('Keine Zeilen gefunden.');
+      let map = null, start = 0;
+      /* Überschrift in den ersten Zeilen suchen */
+      for (let r = 0; r < Math.min(rows.length, 15) && !map; r++) {
+        const m = {};
+        rows[r].forEach((c, i) => { const h = HEAD.find(([k, re]) => re.test(c) && m[k] == null); if (h) m[h[0]] = i; });
+        if (m.short != null && (m.qty != null || m.price != null || m.unit != null)) { map = m; start = r + 1; }
+      }
+      if (!map) {
+        /* Ohne Überschrift: Spalten am Inhalt erkennen */
+        const w = Math.max(...rows.map((r) => r.length)), stat = [];
+        for (let i = 0; i < w; i++) {
+          const vals = rows.map((r) => r[i] || '').filter(Boolean);
+          stat.push({ i, n: vals.length, num: vals.filter(isNum).length, oz: vals.filter((v) => OZ_RE.test(v)).length, len: vals.reduce((a, v) => a + v.length, 0) / (vals.length || 1) });
+        }
+        map = {};
+        const text = stat.filter((s) => s.n && s.num < s.n / 2).sort((a, b) => b.len - a.len)[0];
+        if (!text) throw new Error('Keine Spalte mit Text gefunden.');
+        map.short = text.i;
+        const ozc = stat.find((s) => s.i < text.i && s.n && s.oz >= s.n * 0.6);
+        if (ozc) map.oz = ozc.i;
+        const right = stat.filter((s) => s.i > text.i && s.n);
+        const nums = right.filter((s) => s.num >= s.n * 0.6);
+        const un = right.find((s) => s.num < s.n / 2 && s.len <= 8);
+        if (nums[0]) map.qty = nums[0].i;
+        if (un) map.unit = un.i;
+        if (nums[1]) map.price = nums[1].i;
+      }
+      const items = [];
+      let group = '';
+      rows.slice(start).forEach((r) => {
+        const g = (k) => (map[k] == null ? '' : r[map[k]] || '');
+        const short = g('short'), oz = g('oz').replace(/\.$/, '');
+        if (!short && !g('long')) return;
+        const qty = parseNum(g('qty')), price = parseNum(g('price'));
+        /* Zeile nur mit Text (Titel, Abschnitt): merken, nicht übernehmen */
+        if (isNaN(qty) && isNaN(price) && !g('unit')) { group = [oz, short].filter(Boolean).join(' '); return; }
+        items.push({ oz, group, short: short || g('long').split('\n')[0], long: short ? g('long') : '', qty, unit: unit(g('unit')), price, flag: '' });
+      });
+      const names = { oz: 'OZ', short: 'Text', long: 'Langtext', qty: 'Menge', unit: 'Einheit', price: 'Preis' };
+      const col = (i) => (i < 26 ? String.fromCharCode(65 + i) : 'A' + String.fromCharCode(39 + i));
+      const how = Object.keys(names).filter((k) => map[k] != null).map((k) => names[k] + ' = Spalte ' + col(map[k])).join(', ');
+      return { title: '', src: src, how, items, hasLong: items.some((x) => x.long) };
+    }
+
+    /* ---------- Excel (.xlsx): ZIP mit XML darin ---------- */
+    async function inflateRaw(data) {
+      if (typeof DecompressionStream === 'undefined') throw new Error('Dieser Browser kann keine Excel-Dateien öffnen. Bitte als CSV speichern.');
+      const ds = new DecompressionStream('deflate-raw'), w = ds.writable.getWriter();
+      w.write(data).catch(() => {}); w.close().catch(() => {});
+      return new Uint8Array(await new Response(ds.readable).arrayBuffer());
+    }
+    async function unzip(buf, want) {
+      const b = new Uint8Array(buf), v = new DataView(buf), out = {};
+      let e = b.length - 22;
+      while (e >= 0 && v.getUint32(e, true) !== 0x06054b50) e--;
+      if (e < 0) throw new Error('Das ist keine Excel-Datei (.xlsx).');
+      let p = v.getUint32(e + 16, true);
+      const n = v.getUint16(e + 10, true);
+      for (let k = 0; k < n && v.getUint32(p, true) === 0x02014b50; k++) {
+        const method = v.getUint16(p + 10, true), size = v.getUint32(p + 20, true);
+        const nl = v.getUint16(p + 28, true), xl = v.getUint16(p + 30, true), cl = v.getUint16(p + 32, true), off = v.getUint32(p + 42, true);
+        const name = new TextDecoder().decode(b.subarray(p + 46, p + 46 + nl));
+        p += 46 + nl + xl + cl;
+        if (!want(name)) continue;
+        const start = off + 30 + v.getUint16(off + 26, true) + v.getUint16(off + 28, true), raw = b.subarray(start, start + size);
+        out[name] = new TextDecoder().decode(method === 8 ? await inflateRaw(raw) : raw);
+      }
+      return out;
+    }
+    async function fromXlsx(buf) {
+      const files = await unzip(buf, (n) => /^xl\/(sharedStrings|workbook)\.xml$|^xl\/worksheets\/sheet\d+\.xml$|^xl\/_rels\/workbook\.xml\.rels$/.test(n));
+      const ss = [];
+      if (files['xl/sharedStrings.xml']) { const d = parseXml(files['xl/sharedStrings.xml']); if (d) Array.from(d.getElementsByTagNameNS('*', 'si')).forEach((si) => ss.push(Array.from(si.getElementsByTagNameNS('*', 't')).map((t) => t.textContent).join(''))); }
+      /* Erstes Blatt laut Arbeitsmappe, sonst sheet1 */
+      let path = 'xl/worksheets/sheet1.xml';
+      const wb = files['xl/workbook.xml'] && parseXml(files['xl/workbook.xml']), rels = files['xl/_rels/workbook.xml.rels'] && parseXml(files['xl/_rels/workbook.xml.rels']);
+      const sh = wb && xmlDeep(wb, 'sheet');
+      if (sh && rels) {
+        const rid = sh.getAttribute('r:id') || Array.from(sh.attributes).filter((a) => a.localName === 'id').map((a) => a.value)[0];
+        const rel = Array.from(rels.getElementsByTagNameNS('*', 'Relationship')).find((r) => r.getAttribute('Id') === rid);
+        if (rel) { const t = rel.getAttribute('Target').replace(/^\/?(xl\/)?/, ''); if (files['xl/' + t]) path = 'xl/' + t; }
+      }
+      if (!files[path]) path = Object.keys(files).filter((n) => /worksheets/.test(n)).sort()[0];
+      const d = path && parseXml(files[path]);
+      if (!d) throw new Error('Die Excel-Datei ließ sich nicht lesen.');
+      const colNo = (ref) => { const m = /^[A-Z]+/.exec(ref || '') || ['A']; return m[0].split('').reduce((a, ch) => a * 26 + ch.charCodeAt(0) - 64, 0) - 1; };
+      const rows = Array.from(d.getElementsByTagNameNS('*', 'row')).map((row) => {
+        const r = [];
+        xmlKids(row, 'c').forEach((c) => {
+          const t = c.getAttribute('t'), vEl = xmlOne(c, 'v');
+          let val = t === 'inlineStr' ? Array.from(c.getElementsByTagNameNS('*', 't')).map((x) => x.textContent).join('') : vEl ? vEl.textContent : '';
+          if (t === 's') val = ss[Number(val)] || '';
+          else if (!t || t === 'n') { const n = parseFloat(val); if (!isNaN(n)) val = n.toLocaleString('de-DE', { maximumFractionDigits: 4, useGrouping: false }); }
+          r[colNo(c.getAttribute('r'))] = clean(val);
+        });
+        return Array.from(r, (x) => x || '');
+      }).filter((r) => r.some(Boolean));
+      return fromTable(rows, 'Excel-Datei');
+    }
+
+    async function readFile(file) {
+      const name = String(file.name || '').toLowerCase(), buf = await file.arrayBuffer(), b = new Uint8Array(buf.slice(0, 8));
+      if (/\.(d8\d|p8\d)$/.test(name)) throw new Error('Das ist ein älteres GAEB-Format (GAEB 90 oder 2000). Bitte die Datei als GAEB-XML (Endung .x83 oder .x86) anfordern oder im eigenen Programm so speichern.');
+      if (/\.xls$/.test(name) || (b[0] === 0xD0 && b[1] === 0xCF)) throw new Error('Alte Excel-Datei (.xls). Bitte in Excel als .xlsx oder CSV speichern.');
+      if (b[0] === 0x50 && b[1] === 0x4B) return fromXlsx(buf);
+      if (/\.pdf$/.test(name) || (b[0] === 0x25 && b[1] === 0x50)) throw new Error('Aus PDF-Dateien lassen sich Leistungsverzeichnisse nicht zuverlässig lesen. Bitte die GAEB-Datei (.x83) oder eine Excel-Tabelle anfordern.');
+      const text = decode(buf);
+      if (/^\s*(<\?xml|<)/.test(text)) {
+        const doc = parseXml(text);
+        if (!doc) throw new Error('Die Datei ist beschädigt (kein gültiges XML).');
+        if (doc.documentElement.localName !== 'GAEB') throw new Error('Das ist keine GAEB-Datei. Gelesen werden GAEB-XML (X81 bis X86), Excel und CSV.');
+        return fromGaeb(doc);
+      }
+      return fromTable(splitCsv(text), 'Tabelle aus „' + file.name + '“');
+    }
+    return { readFile, fromPaste: (text) => fromTable(splitCsv(text), 'eingefügte Tabelle') };
+  })();
+
+  let lvData = null;
+  const lvBox = $('#lv-box');
+  function lvDesc(x) {
+    const oz = $('#lv-oz').checked && x.oz ? x.oz + ' ' : '';
+    return oz + x.short + ($('#lv-long').checked && x.long ? '\n' + x.long : '');
+  }
+  function renderLv(err) {
+    const res = $('#lv-result'), sum = $('#lv-sum');
+    res.hidden = !lvData && !err;
+    $('#lv-err').hidden = !err; $('#lv-err').textContent = err || '';
+    if (!lvData) { $('#lv-list-wrap').hidden = true; return; }
+    $('#lv-list-wrap').hidden = false;
+    const it = lvData.items, priced = it.filter((x) => !isNaN(x.price)).length;
+    sum.textContent = '';
+    sum.append(el('b', null, (lvData.title ? '„' + lvData.title + '“: ' : '') + it.length + (it.length === 1 ? ' Position' : ' Positionen')),
+      document.createTextNode(' aus ' + lvData.src + '. ' + (priced ? priced + ' mit Preis.' : 'Noch ohne Preise.') + (lvData.how ? ' Erkannt: ' + lvData.how + '.' : '')));
+    $('#lv-long-wrap').hidden = !lvData.hasLong;
+    $('#lv-flag-hint').hidden = !it.some((x) => x.flag);
+    $('#lv-price-wrap').hidden = !priced;
+    const ul = $('#lv-list');
+    ul.textContent = '';
+    let group = null;
+    it.forEach((x, k) => {
+      if (x.group && x.group !== group) { group = x.group; ul.appendChild(el('li', 'lv-group', x.group)); }
+      const li = el('li', 'lv-item'), lab = el('label', 'check'), cb = el('input');
+      cb.type = 'checkbox'; cb.dataset.i = String(k); cb.checked = !x.flag;
+      const txt = el('span', 'lv-txt');
+      txt.append(el('span', 'lv-desc', (x.oz ? x.oz + ' ' : '') + x.short));
+      const meta = [isNaN(x.qty) ? '' : qtyFmt(x.qty) + (x.unit ? ' ' + x.unit : ''), isNaN(x.price) ? '' : money(x.price), x.flag].filter(Boolean).join(' · ');
+      if (meta) txt.append(el('small', 'hint', meta));
+      lab.append(cb, txt); li.appendChild(lab); ul.appendChild(li);
+    });
+    lvCount();
+  }
+  function lvCount() {
+    const n = $('#lv-list').querySelectorAll('input:checked').length;
+    $('#lv-go').textContent = n === 1 ? '1 Position übernehmen' : n + ' Positionen übernehmen';
+    $('#lv-go').disabled = !n;
+  }
+  function lvLoad(fn) {
+    try { lvData = fn(); if (!lvData.items.length) { lvData = null; renderLv('Keine Positionen gefunden.'); return; } renderLv(); }
+    catch (e) { lvData = null; renderLv(e && e.message ? e.message : 'Die Datei ließ sich nicht lesen.'); }
+  }
+  $('#btn-lv').addEventListener('click', () => {
+    lvBox.hidden = !lvBox.hidden;
+    if (!lvBox.hidden) { $('#picker').hidden = true; renderLv(); }
+  });
+  $('#btn-pick').addEventListener('click', () => { lvBox.hidden = true; });
+  $('#lv-close').addEventListener('click', () => { lvBox.hidden = true; });
+  $('#lv-file').addEventListener('change', async (e) => {
+    const file = e.target.files && e.target.files[0];
+    e.target.value = '';
+    if (!file) return;
+    $('#lv-sum').textContent = 'Lese „' + file.name + '“ …'; $('#lv-result').hidden = false;
+    let r = null, err = '';
+    try { r = await LV.readFile(file); } catch (x) { err = x && x.message ? x.message : 'Die Datei ließ sich nicht lesen.'; }
+    lvLoad(() => { if (err) throw new Error(err); return r; });
+  });
+  $('#lv-paste').addEventListener('input', (e) => {
+    const t = e.target.value;
+    if (e.target.tagName === 'TEXTAREA') autoGrow(e.target);
+    if (!t.trim()) { lvData = null; renderLv(); return; }
+    lvLoad(() => LV.fromPaste(t));
+  });
+  $('#lv-list').addEventListener('change', lvCount);
+  $('#lv-all').addEventListener('click', () => { $('#lv-list').querySelectorAll('input').forEach((c) => { c.checked = true; }); lvCount(); });
+  $('#lv-none').addEventListener('click', () => { $('#lv-list').querySelectorAll('input').forEach((c) => { c.checked = false; }); lvCount(); });
+  $('#lv-go').addEventListener('click', () => {
+    if (!lvData) return;
+    const pick = Array.from($('#lv-list').querySelectorAll('input:checked')).map((c) => lvData.items[Number(c.dataset.i)]);
+    if (!pick.length) return;
+    /* Preis: aus der Datei, sonst aus den gespeicherten Positionen (gleicher Text und gleiche Einheit) */
+    const lib = {};
+    libList().forEach((x) => { lib[String(x.desc).toLowerCase().replace(/\s+/g, ' ') + '|' + String(x.unit || '').toLowerCase()] = x.price; });
+    const usePrice = $('#lv-price').checked && !$('#lv-price-wrap').hidden;
+    let fromLib = 0, open = 0;
+    const add = pick.map((x) => {
+      const desc = lvDesc(x);
+      let price = usePrice && !isNaN(x.price) ? fmtAmt(x.price) : '';
+      if (!price) { const lp = lib[desc.toLowerCase().replace(/\s+/g, ' ') + '|' + x.unit.toLowerCase()] || lib[x.short.toLowerCase().replace(/\s+/g, ' ') + '|' + x.unit.toLowerCase()]; if (lp) { price = lp; fromLib++; } }
+      if (!price) open++;
+      return newPos({ desc, qty: isNaN(x.qty) ? '' : qtyFmt(x.qty), unit: x.unit, price });
+    });
+    st.pos = st.pos.filter((p) => !isEmptyPos(p)).concat(add);
+    renderPositions(); changed();
+    lvBox.hidden = true; lvData = null; $('#lv-paste').value = '';
+    toast(add.length + (add.length === 1 ? ' Position übernommen' : ' Positionen übernommen'), { kind: 'ok',
+      sub: [fromLib ? fromLib + ' Preise aus gespeicherten Positionen.' : '', open ? 'Bei ' + open + ' fehlt noch der Preis.' : ''].filter(Boolean).join(' ') || undefined });
+  });
+
   $('#saved').addEventListener('change', (e) => {
     const c = Data.customers[e.target.value];
     e.target.value = '';
@@ -3762,6 +4163,7 @@ a.btn-ghost { display: inline-flex; align-items: center; text-decoration: none; 
     s.date = todayISO(); s.dateSet = false; s.startedAt = Date.now();
     if (mode === 'invoice') {
       s.type = 'rechnung'; s.kind = ''; s.leistung = ''; s.abz = []; s.zahlTage = String(settings().zahlTage || '14');
+      s.skonto = String(settings().skonto || ''); s.skontoTage = String(settings().skontoTage || '7');
       s.bezug = 'Angebot ' + rec.nr + ' vom ' + dateDE(rec.date);
       if (s.demo) s.leistung = demoPeriod();
       if (s.introAuto !== false) { s.intro = txt('intro.rechnung'); s.introAuto = true; }
@@ -4492,7 +4894,7 @@ a.btn-ghost { display: inline-flex; align-items: center; text-decoration: none; 
       '<ram:BasisAmount>' + xamt(c.net) + '</ram:BasisAmount><ram:CategoryCode>' + cat + '</ram:CategoryCode>' + (cat === 'AE' ? '<ram:ExemptionReasonCode>VATEX-EU-AE</ram:ExemptionReasonCode>' : '') +
       '<ram:RateApplicablePercent>' + pct + '</ram:RateApplicablePercent></ram:ApplicableTradeTax>' +
       (per && !per.error && !per.single ? '<ram:BillingSpecifiedPeriod><ram:StartDateTime>' + d102(per.start) + '</ram:StartDateTime><ram:EndDateTime>' + d102(per.end) + '</ram:EndDateTime></ram:BillingSpecifiedPeriod>' : '') +
-      (c.payable > 0 ? '<ram:SpecifiedTradePaymentTerms><ram:Description>' + xesc('Zahlbar innerhalb von ' + (Number(s.zahlTage) || 14) + ' Tagen nach Rechnungsdatum (bis ' + dateDE(due) + ') ohne Abzug.') + '</ram:Description><ram:DueDateDateTime>' + d102(due) + '</ram:DueDateDateTime></ram:SpecifiedTradePaymentTerms>' : '') +
+      (c.payable > 0 ? '<ram:SpecifiedTradePaymentTerms><ram:Description>' + xesc(payTermsXml(s, c)) + '</ram:Description><ram:DueDateDateTime>' + d102(due) + '</ram:DueDateDateTime></ram:SpecifiedTradePaymentTerms>' : '') +
       '<ram:SpecifiedTradeSettlementHeaderMonetarySummation><ram:LineTotalAmount>' + xamt(c.net) + '</ram:LineTotalAmount><ram:TaxBasisTotalAmount>' + xamt(c.net) + '</ram:TaxBasisTotalAmount>' +
       '<ram:TaxTotalAmount currencyID="EUR">' + xamt(c.tax) + '</ram:TaxTotalAmount><ram:GrandTotalAmount>' + xamt(c.gross) + '</ram:GrandTotalAmount>' +
       (prepaid ? '<ram:TotalPrepaidAmount>' + xamt(prepaid) + '</ram:TotalPrepaidAmount>' : '') + '<ram:DuePayableAmount>' + xamt(c.payable) + '</ram:DuePayableAmount></ram:SpecifiedTradeSettlementHeaderMonetarySummation>' +
@@ -4646,7 +5048,7 @@ a.btn-ghost { display: inline-flex; align-items: center; text-decoration: none; 
       } else if (calc.abzRows.length && calc.payable <= 0) {
         out.push(['Zahlung:', true], [calc.payable < 0 ? 'Ihre bisherigen Zahlungen übersteigen den Rechnungsbetrag. Das Guthaben von ' + money(-calc.payable) + ' erstatten wir Ihnen.' : 'Der Rechnungsbetrag ist durch Ihre bisherigen Zahlungen bereits vollständig beglichen.']);
       } else {
-        out.push(['Zahlungsziel:', true], ['Zahlbar innerhalb von ' + (Number(s.zahlTage) || 14) + ' Tagen nach Rechnungsdatum (bis ' + dateDE(addDays(s.date, Number(s.zahlTage) || 14)) + ') ohne Abzug auf das unten angegebene Konto.']);
+        out.push(['Zahlungsziel:', true], [payTerms(s, calc, true)]);
       }
       const lohn = lohnInfo(s);
       if (lohn) out.push([lohnText(lohn)]);
@@ -7519,15 +7921,25 @@ a.btn-ghost { display: inline-flex; align-items: center; text-decoration: none; 
     ['ol', ['Unter „Ausfüllen“ oben „Angebot“ wählen. „Neu“ beginnt ein leeres Dokument.',
       'Kunde eintragen oder einen gespeicherten Kunden übernehmen. Die Anrede („Sehr geehrte Frau …“) erkennt das Programm am Namen. Sonst unter „Anrede im Brief“ wählen.',
       'Steuerart wählen: Bauunternehmen (§\u00A013b, ohne Umsatzsteuer) oder Privatkunde bzw. andere Firma (19\u00A0% Umsatzsteuer).',
-      'Positionen eintragen: Beschreibung, Menge, Einheit, Einzelpreis. Die Einheit lässt sich eintippen oder rechts im Feld aus einer Liste wählen, „m2“ wird automatisch zu „m²“. „Gespeicherte einfügen“ holt Positionen aus früheren Dokumenten.',
+      'Positionen eintragen: Beschreibung, Menge, Einheit, Einzelpreis. Die Einheit lässt sich eintippen oder rechts im Feld aus einer Liste wählen, „m2“ wird automatisch zu „m²“. „Gespeicherte einfügen“ holt Positionen aus früheren Dokumenten, „Leistungsverzeichnis einlesen“ übernimmt sie aus einer Datei (siehe unten).',
       'In der Vorschau prüfen, dann „PDF erstellen“. Das Angebot bekommt seine Nummer und landet im Archiv.']],
     ['tip', 'Zahlen am besten mit Komma eingeben, z.\u00A0B. 1.250,50. Wer einen Punkt tippt, sieht einen kurzen Hinweis, wie die Zahl gelesen wurde.'],
+
+    ['h', 'Leistungsverzeichnis einlesen'],
+    ['p', 'Unter „Positionen“ übernimmt „Leistungsverzeichnis einlesen“ die Positionen aus einer Datei in das offene Angebot oder die offene Rechnung. Die Datei wird nur auf diesem Gerät gelesen.'],
+    ['ul', ['GAEB-Dateien im XML-Format: X83 (Angebotsaufforderung vom Architekten oder Planer, meist ohne Preise), X84, X86 und X81. Ältere GAEB-Dateien (.d83, .p83) bitte als XML anfordern.',
+      'Excel-Tabellen (.xlsx) und CSV: Die Spalten werden an der Überschrift erkannt (z.\u00A0B. OZ, Kurztext, Menge, Einheit, EP), sonst am Inhalt. Was erkannt wurde, steht über der Liste.',
+      'Oder in Excel die Zeilen markieren, kopieren und in das Feld einfügen.',
+      'In der Liste die gewünschten Positionen anhaken. Bedarfs- und Alternativpositionen sind zuerst abgewählt. Die Ordnungszahl kommt vor den Text, der Langtext auf Wunsch dazu.',
+      'Fehlende Preise ergänzt das Programm aus den gespeicherten Positionen, wenn Text und Einheit gleich sind. Die übrigen Preise trägst du ein, dann wie gewohnt „PDF erstellen“.']],
+    ['tip', 'Aus einem Angebot nach LV wird später mit „Rechnung daraus“ die Rechnung mit denselben Positionen.'],
 
     ['h', 'Rechnungen'],
     ['p', 'Am schnellsten geht eine Rechnung aus einem Angebot: im Archiv beim Angebot „Rechnung daraus“ tippen. Alle Positionen werden übernommen.'],
     ['ul', ['Der Leistungszeitraum ist Pflicht. Möglich sind z.\u00A0B. 25.10.2026, 01.10.–25.10.2026, Oktober 2026 oder KW 43/2026.',
       'Art der Rechnung: Normal, Abschlag oder Schluss.',
       'Zahlungsziel wählen. Das Fälligkeitsdatum steht dann auf der Rechnung.',
+      'Skonto (optional): z. B. 2 % bei Zahlung in 7 Tagen. Auf der Rechnung stehen dann Datum, Abzug und der Betrag mit Skonto, in der E-Rechnung in der Form, die Behörden und Buchhaltungsprogramme lesen. Einen Vorschlag für neue Rechnungen gibt es unter Einstellungen › Dokumente und Standardtexte. Zieht der Kunde Skonto ab, ändert sich nachträglich auch die Umsatzsteuer; das bucht die Buchhaltung.',
       'Arbeitskosten nach §\u00A035a EStG eintragen, wenn du bei Privatkunden an einem bestehenden Haus gearbeitet hast. Der Kunde kann sie bei der Steuer angeben.',
       'Liegt eine Freistellungsbescheinigung nach §\u00A048b EStG vor, steht der Hinweis automatisch auf der Rechnung (Einstellungen » Steuer).']],
     ['tip', 'Rechnungen brauchen keine Unterschrift. Gruß und Firmenname genügen.'],
@@ -8295,6 +8707,13 @@ a.btn-ghost { display: inline-flex; align-items: center; text-decoration: none; 
   applyAppIcon(); setInterval(applyAppIcon, 5 * 60e3); renderAbout(); loadDir(); applyFolds();
   fillForm(); applyType(); refresh(); onDataChange();
   renderPreview();
+  /* Einmal Bescheid geben, wenn das Nummernformat oben beim Laden repariert wurde */
+  if (Data.meta.nrFixNote) {
+    const f = Data.meta.nrFixNote;
+    delete Data.meta.nrFixNote; lsSet(LS_DATA, Data);
+    setTimeout(() => toast('Nummernformat wiederhergestellt', { kind: 'info', sub: 'Es stand durch einen Fehler auf „Datum und Uhrzeit“. Jetzt wieder: ' +
+      (f === 'nur' ? 'nur laufende Nummer' : f === 'lfd' ? 'Kürzel und laufende Nummer' : 'Kürzel, Jahr und laufende Nummer') + '. Ändern unter Einstellungen › Nummern.' }), 800);
+  }
   window.__bbOk = true;
   /* Online: Offline-Betrieb und Updates über sw.js (fehlt die Datei, passiert einfach nichts) */
   if (IS_ONLINE && 'serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
