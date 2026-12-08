@@ -48,15 +48,17 @@ Das Programm ersetzt keine Steuer- oder Rechtsberatung. Prüf jedes Dokument vor
 | `manifest.webmanifest`, `sw.js` | Installation als App und Nutzung ohne Internet |
 | `icon-*.png`, `apple-touch-icon.png` | App-Symbole |
 | `vorschau.png` | Vorschaubild für Links (1200 × 630) |
+| `version.json` | aktuelle Versionsnummer, damit das Programm neue Versionen meldet |
 | `sitemap.xml` | für die Google Search Console |
 | `google….html` | Bestätigung für die Google Search Console (nicht löschen) |
 
 ## Neue Version veröffentlichen
 
 1. In `index.html` oben im Skript `APP_VERSION` und `APP_VERSION_DATE` erhöhen und in `CHANGES` eintragen, was neu ist. Den Text der Anleitung findest du im Skript unter `HELP`.
-2. In `sw.js` den Namen in `CACHE` anpassen (aktuell `angebote-rechnungen-3.3`).
-3. In `sitemap.xml` das Datum bei `lastmod` anpassen.
-4. Alle geänderten Dateien hochladen. Beim nächsten Öffnen sehen Nutzer einmal den Hinweis „Neu: Version …“.
+2. In `sw.js` den Namen in `CACHE` anpassen (aktuell `angebote-rechnungen-3.4`).
+3. In `version.json` dieselbe Versionsnummer und das Datum eintragen. Daran erkennen offene Fenster und installierte Apps, dass es etwas Neues gibt, und zeigen „Jetzt neu laden“.
+4. In `sitemap.xml` das Datum bei `lastmod` anpassen.
+5. Alle geänderten Dateien hochladen, `version.json` am besten zuletzt. Nach dem Neuladen sehen Nutzer einmal den Hinweis „Neu: Version …“.
 
 Einstellbar oben im Skript: `FREE_DOCS` (Zahl der Dokumente ohne Code), `DEMO_FIRM` (Beispiel-Firma beim ersten Start), `CONTACT_MAIL` (Adresse für Code-Anfragen und Feedback) und `SITE_URL` (Ziel des QR-Codes im PDF).
 

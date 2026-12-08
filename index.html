@@ -520,6 +520,11 @@ h1, fieldset.sec > legend, .pos-n, .doc-sum, details.card > summary, .archive h2
 .set-check small { display: block; font-size: 13px; color: var(--muted); font-weight: 400; margin-top: 2px; }
 .bad-hint { color: var(--danger); font-weight: 600; }
 .skonto-hint { margin: -4px 0 12px; }
+/* Skonto: zwei Felder immer nebeneinander, kurze Beschriftung in einer Zeile, Felder unten bündig */
+.skonto-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 0 12px; align-items: end; }
+.skonto-row > .field { min-width: 0; }
+.skonto-row label { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.skonto-row input, .skonto-row select { height: 46px; }
 .logo-mark { display: inline-grid; place-items: end center; flex: none; width: 28px; height: 30px; padding-bottom: 4px; margin-right: 2px; background: var(--accent); color: var(--accent-ink); clip-path: polygon(50% 0, 100% 44%, 100% 100%, 0 100%, 0 44%); font-family: var(--font-body); font-weight: 800; font-size: 11px; line-height: 1; letter-spacing: 0.02em; }
 .logo-chip { align-items: center; }
 .logo-mark[data-shape="kreis"] { clip-path: none; place-items: center; padding-bottom: 0; height: 28px; border-radius: 50%; }
@@ -634,6 +639,8 @@ html { overflow-anchor: none; }
 
 /* Neue Version, Über dieses Programm */
 .banner.new { background: var(--info-soft); border-color: var(--info-line); }
+.upd-status { margin: 4px 0 0; }
+.upd-status.is-new { color: var(--ink); font-weight: 700; }
 .about-head { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; margin-bottom: 4px; }
 .about-txt { flex: 1 1 220px; min-width: 0; }
 .about-txt .card-h { margin: 0; }
@@ -825,6 +832,15 @@ a.btn-ghost { display: inline-flex; align-items: center; text-decoration: none; 
     </div>
   </div>
 </div>
+<div class="banner-wrap" id="upd-wrap" hidden>
+  <div class="banner new" role="status">
+    <p id="upd-text"></p>
+    <div class="btns">
+      <button type="button" class="btn-dark" id="upd-reload">Jetzt neu laden</button>
+      <button type="button" class="btn-ghost" id="upd-later">Später</button>
+    </div>
+  </div>
+</div>
 <div class="banner-wrap" id="new-wrap" hidden>
   <div class="banner new" role="status">
     <p id="new-text"></p>
@@ -954,10 +970,9 @@ a.btn-ghost { display: inline-flex; align-items: center; text-decoration: none; 
           <select id="zahlTage" data-k="zahlTage"><option value="7">7 Tage</option><option value="10">10 Tage</option><option value="14">14 Tage</option><option value="21">21 Tage</option><option value="30">30 Tage</option></select>
           <span class="hint" id="due-date"></span>
         </div>
-        <div class="grid2 skonto-row" data-for="rechnung">
-          <div class="field"><label for="skonto">Skonto in % <i>(optional)</i></label><input id="skonto" data-k="skonto" inputmode="decimal" placeholder="z. B. 2"></div>
-          <div class="field"><label for="skontoTage">Skonto bei Zahlung in</label>
-            <select id="skontoTage" data-k="skontoTage"><option value="3">3 Tagen</option><option value="5">5 Tagen</option><option value="7">7 Tagen</option><option value="8">8 Tagen</option><option value="10">10 Tagen</option><option value="14">14 Tagen</option><option value="21">21 Tagen</option></select></div>
+        <div class="skonto-row" data-for="rechnung">
+          <div class="field"><label for="skonto">Skonto in %</label><input id="skonto" data-k="skonto" inputmode="decimal" placeholder="z. B. 2" aria-describedby="skonto-hint"></div>
+          <div class="field"><label for="skontoTage">Skontofrist</label><select id="skontoTage" data-k="skontoTage"><option value="3">3 Tage</option><option value="5">5 Tage</option><option value="7">7 Tage</option><option value="8">8 Tage</option><option value="10">10 Tage</option><option value="14">14 Tage</option><option value="21">21 Tage</option></select></div>
         </div>
         <p class="hint skonto-hint" id="skonto-hint" hidden></p>
         <div class="field" data-for="rechnung"><label for="bezug">Grundlage <i>(optional)</i></label><input id="bezug" data-k="bezug" placeholder="z. B. Angebot AN-261028-0930 vom 28.10.2026"></div>
@@ -1279,11 +1294,12 @@ a.btn-ghost { display: inline-flex; align-items: center; text-decoration: none; 
         <select id="set-days" data-s="days"><option value="14">14 Tage</option><option value="30">30 Tage</option><option value="60">60 Tage</option><option value="90">90 Tage</option></select></div>
       <div class="field"><label for="set-zahltage">Zahlungsziel Rechnungen</label>
         <select id="set-zahltage" data-s="zahlTage"><option value="7">7 Tage</option><option value="10">10 Tage</option><option value="14">14 Tage</option><option value="21">21 Tage</option><option value="30">30 Tage</option></select></div>
-      <div class="field"><label for="set-skonto">Skonto in % <i>(leer = keins)</i></label><input id="set-skonto" data-s="skonto" inputmode="decimal" placeholder="z. B. 2"></div>
-      <div class="field"><label for="set-skontotage">Skonto bei Zahlung in</label>
-        <select id="set-skontotage" data-s="skontoTage"><option value="3">3 Tagen</option><option value="5">5 Tagen</option><option value="7">7 Tagen</option><option value="8">8 Tagen</option><option value="10">10 Tagen</option><option value="14">14 Tagen</option><option value="21">21 Tagen</option></select></div>
     </div>
-    <p class="hint" style="margin:-4px 0 12px">Skonto ist ein Vorschlag für neue Rechnungen und lässt sich in jeder Rechnung ändern oder leeren. Es steht mit Datum und Betrag auf der Rechnung und in der E-Rechnung.</p>
+    <div class="skonto-row">
+      <div class="field"><label for="set-skonto">Skonto in %</label><input id="set-skonto" data-s="skonto" inputmode="decimal" placeholder="leer = keins"></div>
+      <div class="field"><label for="set-skontotage">Skontofrist</label><select id="set-skontotage" data-s="skontoTage"><option value="3">3 Tage</option><option value="5">5 Tage</option><option value="7">7 Tage</option><option value="8">8 Tage</option><option value="10">10 Tage</option><option value="14">14 Tage</option><option value="21">21 Tage</option></select></div>
+    </div>
+    <p class="hint" style="margin:-4px 0 12px">Skonto (z. B. 2 % bei Zahlung in 7 Tagen) ist ein Vorschlag für neue Rechnungen und lässt sich in jeder Rechnung ändern oder leeren. Es steht mit Datum und Betrag auf der Rechnung und in der E-Rechnung.</p>
 
     <h3 class="sub-h">Standardtexte</h3>
     <p class="hint" style="margin:0 0 12px">Die Vorschläge stehen schon drin und lassen sich direkt ändern. Ein leeres Feld bekommt wieder den Vorschlag. Änderungen gelten für neue Dokumente, im einzelnen Dokument lässt sich jeder Text weiterhin anpassen.</p>
@@ -1361,7 +1377,7 @@ a.btn-ghost { display: inline-flex; align-items: center; text-decoration: none; 
     <div class="wipe-confirm" id="wipe-confirm" hidden></div>
   </div></details>
   <div class="card set-form" id="about-card">
-    <div class="about-head"><button type="button" class="about-icon" id="about-icon" aria-label="App-Symbol"><img data-appicon alt="" width="128" height="128" hidden></button><div class="about-txt"><h2 class="card-h">Angebote &amp; Rechnungen</h2><p class="about-ver" id="about-ver"></p><div class="row-btns"><button type="button" class="btn-dark" id="help-pdf">Anleitung als PDF</button></div></div></div>
+    <div class="about-head"><button type="button" class="about-icon" id="about-icon" aria-label="App-Symbol"><img data-appicon alt="" width="128" height="128" hidden></button><div class="about-txt"><h2 class="card-h">Angebote &amp; Rechnungen</h2><p class="about-ver" id="about-ver"></p><p class="hint upd-status" id="upd-status" aria-live="polite"></p><div class="row-btns"><button type="button" class="btn-dark" id="help-pdf">Anleitung als PDF</button><button type="button" class="btn-ghost" id="upd-check">Nach neuer Version suchen</button></div></div></div>
     <h3 class="sub-h">Was ist neu</h3>
     <div id="changes"></div>
     <h3 class="sub-h">Datenschutz</h3>
@@ -1410,7 +1426,7 @@ a.btn-ghost { display: inline-flex; align-items: center; text-decoration: none; 
   /* Name des Programms und Stand der eingebauten Regeln (für die jährliche Erinnerung) */
   const APP_NAME = 'Angebote & Rechnungen', APP_STAND = '2026-10', APP_STAND_TEXT = 'Oktober 2026';
   /* Version: bei jeder neuen Fassung erhöhen und oben in CHANGES eintragen. Nutzer sehen danach einmal „Neu: Version …“. */
-  const APP_VERSION = '3.3', APP_VERSION_DATE = '2026-12-03';
+  const APP_VERSION = '3.4', APP_VERSION_DATE = '2026-12-08';
   const PRODUCER = 'Angebote und Rechnungen ' + APP_VERSION;
   /* Adresse für den Feedback-Knopf (leer = kein Knopf). Sie wird nur in den E-Mail-Entwurf eingesetzt. */
   /* E-Mail des Erstellers für Freischaltcode und Feedback. Der Zusatz „+angebote-rechnungen“ landet bei Gmail ganz normal
@@ -1426,6 +1442,12 @@ a.btn-ghost { display: inline-flex; align-items: center; text-decoration: none; 
   const AUTHOR = 'Peter Unruh';
   const SITE_URL = 'https://peter-unruh.github.io/angebote-und-rechnungen/';
   const CHANGES = [
+    { v: '3.4', date: '2026-12-08', short: 'Das Programm meldet jetzt selbst, wenn eine neue Version da ist. Die Skonto-Felder sitzen auf dem Handy sauber nebeneinander.', items: [
+      'Neue Version: Das Programm schaut beim Start, beim Zurückkehren ins Fenster und stündlich nach. Ist eine neue Version da, erscheint oben „Jetzt neu laden“. Deine Daten bleiben dabei erhalten.',
+      'Unter Einstellungen ganz unten zeigt „Nach neuer Version suchen“, ob du die neueste Version nutzt.',
+      'Die installierte App holt beim Öffnen immer die aktuelle Fassung vom Server, statt kurz eine ältere zu zeigen.',
+      'Skonto: Die beiden Felder stehen auf dem Handy immer gleich hoch nebeneinander, mit kurzer Beschriftung („Skonto in %“, „Skontofrist“).'
+    ] },
     { v: '3.3', date: '2026-12-03', short: 'Skonto auf Rechnungen, Leistungsverzeichnisse (GAEB, Excel, CSV) einlesen und ein Fehler beim Nummernformat behoben.', items: [
       'Skonto: z. B. 2 % bei Zahlung in 7 Tagen. Auf der Rechnung stehen Datum, Abzug und Betrag mit Skonto, in der E-Rechnung in der festen Form für Behörden und Buchhaltung. Vorschlag für neue Rechnungen unter Einstellungen › Dokumente und Standardtexte.',
       'Leistungsverzeichnis einlesen: GAEB-Dateien (X83 vom Architekten, auch X81, X84, X86), Excel-Tabellen und CSV, oder eine Tabelle aus Excel einfügen. Positionen auswählen, mit Ordnungszahl und auf Wunsch mit Langtext übernehmen. Fehlende Preise kommen, wenn möglich, aus den gespeicherten Positionen.',
@@ -7998,6 +8020,8 @@ a.btn-ghost { display: inline-flex; align-items: center; text-decoration: none; 
       'iPhone, iPad und Mac: Die App hat eigene Daten, getrennt vom Browser. Am besten zuerst installieren und dann einrichten, sonst mit der Datensicherung übertragen.',
       'Als Datei: die HTML-Datei an einem festen Ort speichern und immer im selben Browser öffnen.',
       'Was in einer neuen Version anders ist, steht unter Einstellungen » „Was ist neu“.']],
+    ['p', 'Neue Versionen: Das Programm schaut beim Start, beim Zurückkehren ins Fenster und stündlich nach. Ist eine neue Version da, erscheint oben „Jetzt neu laden“. Selbst nachsehen geht unter Einstellungen ganz unten mit „Nach neuer Version suchen“. Beim Neuladen bleiben alle Daten erhalten.'],
+    ['tip', 'Nie „Websitedaten löschen“ oder „Cookies und Websitedaten löschen“ wählen, um eine neue Version zu bekommen: Das löscht alle Dokumente, Kunden und Einstellungen. Neu laden reicht.'],
 
     ['h', 'Datenschutz'],
     ['p', 'Alles bleibt auf deinem Gerät. Das Programm schickt nichts ins Internet, lädt keine fremden Schriften oder Skripte und nutzt keine Cookies und keine Statistik-Dienste. Online sieht nur der Anbieter der Seite, wie bei jeder Webseite, technische Daten wie die IP-Adresse.'],
@@ -8672,6 +8696,76 @@ a.btn-ghost { display: inline-flex; align-items: center; text-decoration: none; 
     try { inst = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true; } catch (e) { inst = false; }
     return b + (p ? ' auf ' + p : '') + (inst ? ', als App installiert' : '');
   }
+
+  /* ================= Neue Version erkennen =================
+     Ein offenes Fenster, vor allem die installierte App am Computer, zeigt eine neue Version erst nach dem Neuladen.
+     Darum fragt das Programm beim Start, beim Zurückkehren ins Fenster und stündlich die kleine Datei version.json ab.
+     Bei jeder neuen Version dort die Nummer eintragen (gleich wie APP_VERSION). Die Daten im Browser bleiben beim Neuladen erhalten. */
+  const Upd = { state: '', latest: null, at: 0, later: '' };
+  const verParts = (v) => String(v || '').split('.').map((n) => parseInt(n, 10) || 0);
+  function isNewer(a, b) {
+    const x = verParts(a), y = verParts(b);
+    for (let i = 0; i < Math.max(x.length, y.length); i++) if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) > (y[i] || 0);
+    return false;
+  }
+  async function checkUpdate(manual) {
+    if (!IS_ONLINE) { Upd.state = 'file'; renderUpdate(); return; }
+    if (navigator.onLine === false) { Upd.state = 'offline'; renderUpdate(); return; }
+    if (manual) { Upd.state = 'checking'; renderUpdate(); }
+    try {
+      const r = await fetch('version.json?t=' + Date.now(), { cache: 'no-store' });
+      if (!r.ok) throw new Error('http ' + r.status);
+      const j = await r.json();
+      if (!j || !j.version) throw new Error('leer');
+      Upd.latest = j; Upd.at = Date.now();
+      Upd.state = isNewer(j.version, APP_VERSION) ? 'new' : 'current';
+      if (Upd.state === 'new' && !manual && Upd.later !== j.version && $('#upd-wrap').hidden) toast('Neue Version ' + j.version + ' ist da', { kind: 'info', sub: 'Oben auf „Jetzt neu laden“ tippen. Deine Daten bleiben erhalten.' });
+    } catch (e) { Upd.state = navigator.onLine === false ? 'offline' : 'error'; }
+    renderUpdate();
+  }
+  function renderUpdate() {
+    const j = Upd.latest, nw = Upd.state === 'new';
+    const when = Upd.at ? ' (geprüft um ' + new Date(Upd.at).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' }) + ' Uhr)' : '';
+    const txt = {
+      checking: 'Suche nach einer neuen Version …',
+      current: 'Das ist die neueste Version' + when + '.',
+      new: j ? 'Version ' + j.version + (j.date ? ' vom ' + dateDE(j.date) : '') + ' ist da. Neu laden holt sie, deine Daten bleiben erhalten.' : '',
+      offline: 'Keine Internetverbindung. Die Prüfung klappt, sobald du wieder online bist.',
+      error: 'Die Prüfung hat gerade nicht geklappt. Später noch einmal versuchen.',
+      file: 'Diese Fassung läuft als heruntergeladene Datei und aktualisiert sich nicht selbst. Die neueste Version gibt es auf der Website.'
+    }[Upd.state] || '';
+    const st2 = $('#upd-status');
+    st2.textContent = txt; st2.classList.toggle('is-new', nw);
+    $('#upd-check').textContent = nw ? 'Jetzt neu laden' : Upd.state === 'file' ? 'Website öffnen' : 'Nach neuer Version suchen';
+    $('#upd-check').disabled = Upd.state === 'checking';
+    const show = nw && Upd.later !== j.version;
+    $('#upd-wrap').hidden = !show;
+    if (show) { const t = $('#upd-text'); t.textContent = ''; t.append(el('b', null, 'Neue Version ' + j.version + ' ist da'), document.createTextNode('Einmal neu laden, dann ist sie aktiv. Deine Daten bleiben erhalten.')); }
+  }
+  async function applyUpdate() {
+    /* Erst alles speichern, dann den Service Worker auffrischen und die Seite frisch vom Server holen */
+    try { clearTimeout(saveTimer); saveDraft(); persist(); } catch (e) { /* weiter */ }
+    $('#upd-reload').disabled = true; $('#upd-check').disabled = true;
+    try {
+      const reg = 'serviceWorker' in navigator ? await navigator.serviceWorker.getRegistration() : null;
+      if (reg) await Promise.race([reg.update(), new Promise((r) => setTimeout(r, 3000))]);
+    } catch (e) { /* egal, Neuladen klappt trotzdem */ }
+    location.replace(location.pathname + '?v=' + encodeURIComponent((Upd.latest && Upd.latest.version) || Date.now()));
+  }
+  /* Nach dem Neuladen die Zusatz-Angabe ?v=… wieder aus der Adresse nehmen */
+  if (/[?&]v=/.test(location.search)) { try { history.replaceState(null, '', location.pathname + location.hash); } catch (e) { /* egal */ } }
+  $('#upd-reload').addEventListener('click', applyUpdate);
+  $('#upd-later').addEventListener('click', () => { Upd.later = Upd.latest ? Upd.latest.version : ''; renderUpdate(); });
+  $('#upd-check').addEventListener('click', () => {
+    if (Upd.state === 'new') applyUpdate();
+    else if (Upd.state === 'file') window.open(SITE_URL, '_blank', 'noopener');
+    else checkUpdate(true);
+  });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && Date.now() - Upd.at > 30 * 60e3) checkUpdate(false); });
+  window.addEventListener('online', () => { if (Upd.state === 'offline') checkUpdate(false); });
+  setInterval(() => { if (!document.hidden) checkUpdate(false); }, 60 * 60e3);
+  setTimeout(() => checkUpdate(false), 2500);
+
   function renderAbout() {
     $('#about-ver').textContent = 'Version ' + APP_VERSION + ' vom ' + dateDE(APP_VERSION_DATE) + '. Regeln auf dem Stand von ' + APP_STAND_TEXT + '.';
     const box = $('#changes');
